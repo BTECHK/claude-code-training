@@ -1,3 +1,8 @@
+---
+name: ship-ready
+description: Run a pre-ship quality check on the merchant console (money handling, dates, query reuse, validation, TODOs, console logs, accessibility, tests) before opening a pull request.
+---
+
 # /ship-ready
 
 Run a pre-ship quality check on the merchant console before opening a pull request. Scan the TypeScript and TSX files under `merchant-console/src/` and report issues.

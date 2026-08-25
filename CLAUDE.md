@@ -37,3 +37,9 @@ Work is submitted as a pull request against this repository and scored automatic
 - Branch from `main` with the ticket ID: `NWP-201-issue-cards`
 - Commit subjects carry the ticket ID: `NWP-201: issue virtual cards`
 - Fill in the pull request template. The grader reads it.
+
+## Release Standards
+
+- No direct commits to `main`. Every change lands through a pull request.
+- Test evidence is required before merging — a passing run, not a claim.
+- Every pull request states its business impact in one line: who this affects and how.

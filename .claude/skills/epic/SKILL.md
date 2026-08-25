@@ -1,3 +1,8 @@
+---
+name: epic
+description: Turn a ticket into a written epic (a reviewable plan citing real files) before writing code. Use before implementing any ticket.
+---
+
 # /epic
 
 Turn a ticket into an epic: a written, reviewable plan that becomes the context for the build.

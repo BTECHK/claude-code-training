@@ -13,6 +13,17 @@ npm run dev
 
 No database, no seed step, no Docker.
 
+## Commands
+
+```bash
+npm run dev       # dev server, http://localhost:3000
+npm run build     # production build (also the fastest way to type-check everything)
+npm run lint      # next lint
+npm test          # vitest run — src/lib/*.test.ts, node environment, no DOM
+npm run test:watch
+npx vitest run src/lib/money.test.ts   # a single test file
+```
+
 ## Data lives in memory
 
 Seed data is JSON, loaded into a store module at boot. Route handlers read and write that store.
@@ -56,6 +67,12 @@ These four explain most of the code, and breaking them is how bugs get in here.
 | `src/data/` | Seed JSON, the in-memory store, and types |
 | `src/components/` | Tremor-based primitives and the console's own components |
 | `src/lib/` | Money, date, and CSV helpers, each with a `.test.ts` beside it. Read these before touching an amount |
+
+## Architecture
+
+- **Server-first rendering.** Pages under `src/app/` are async Server Components that read `searchParams` directly and call into `src/data/` — there is no client-side data-fetching layer. `src/app/payments/filter-bar.tsx` is the only `"use client"` component in the tree; it just rewrites the URL with `router.push` and lets the server component re-render. Follow that pattern for new interactive controls rather than introducing client-side fetching.
+- **The query builder has two entry points, on purpose.** `queryPayments()` (filter → sort → paginate) backs the table and `GET /api/payments`. `filterPayments()` + `sortPayments()` without `paginate()` backs the CSV export, so a download isn't silently limited to one page. Pick between the two deliberately rather than assuming pagination is automatic.
+- **Components are two-tier.** `src/components/` holds generic Tremor/Radix-based primitives (Button, Select, Table, Dialog…); `src/components/ui/<feature>/` holds composites built from them for one feature (`navigation/`, `overview/`, `payments/`). A new feature's UI belongs in its own `ui/<feature>/` folder, not mixed into the primitives.
 
 ## Before you push
 

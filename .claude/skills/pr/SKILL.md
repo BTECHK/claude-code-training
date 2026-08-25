@@ -1,3 +1,8 @@
+---
+name: pr
+description: Write the pull request description for the current branch using .github/pull_request_template.md. Use when a branch is finished and needs a PR description.
+---
+
 # /pr
 
 Write the pull request description for the work in this branch.
